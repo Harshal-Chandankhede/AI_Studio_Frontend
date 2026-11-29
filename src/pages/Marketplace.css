@@ -1,0 +1,203 @@
+.marketplace-search {
+  position: relative;
+  width: min(100%, 360px);
+  display: block;
+}
+
+.marketplace-search > svg {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  z-index: 1;
+  color: var(--text-tertiary);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.marketplace-search-input {
+  min-height: 44px;
+  padding-left: 42px !important;
+  border-radius: 12px !important;
+}
+
+.publish-form {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.55fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 44px);
+  margin-bottom: 28px;
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.publish-form-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.publish-form-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-strong);
+  border-radius: 11px;
+  background: var(--primary-soft);
+}
+
+.publish-form h3 {
+  margin: 1px 0 5px;
+  font-size: 0.92rem;
+  font-weight: 720;
+}
+
+.publish-form p {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.publish-form-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.publish-form-entry textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.publish-form-entry .btn {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.marketplace-card {
+  min-width: 0;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.marketplace-card .card-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.author-avatar {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-strong);
+  border-radius: 10px;
+  background: var(--primary-soft);
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.author-name {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 670;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.category-tag {
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-tertiary);
+  text-transform: capitalize;
+}
+
+.prompt-text {
+  display: -webkit-box;
+  margin: 24px 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 0.91rem;
+  font-weight: 520;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.marketplace-card .card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.like-btn {
+  min-width: 62px;
+}
+
+.like-btn > span {
+  font-size: 1rem;
+}
+
+.loading-container {
+  display: contents;
+}
+
+.loading-card {
+  min-height: 260px;
+  background: linear-gradient(90deg, var(--bg-surface) 20%, var(--bg-tertiary) 50%, var(--bg-surface) 80%);
+  background-size: 220% 100%;
+}
+
+.marketplace-grid > .empty-state {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1180px) {
+  .marketplace-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .publish-form {
+    grid-template-columns: 1fr;
+  }
+
+  .publish-form-entry {
+    grid-template-columns: 1fr;
+  }
+
+  .marketplace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 440px) {
+  .marketplace-card .card-header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .category-tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

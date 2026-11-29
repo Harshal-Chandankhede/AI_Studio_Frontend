@@ -1,0 +1,89 @@
+.workspace-form {
+  max-width: 620px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 26px;
+  padding: 22px;
+}
+
+.workspace-form h3 {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+  font-size: 0.96rem;
+  font-weight: 720;
+}
+
+.workspace-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.workspace-card {
+  position: relative;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.workspace-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow-sm);
+}
+
+.workspace-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.workspace-icon {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-strong);
+  border-radius: 12px;
+  background: var(--primary-soft);
+}
+
+.workspace-card h3 {
+  margin: 24px 0 7px;
+  font-size: 1rem;
+  font-weight: 720;
+}
+
+.workspace-meta {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 0.72rem;
+}
+
+.workspace-actions {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.workspace-actions .btn {
+  width: 100%;
+}
+
+@media (max-width: 1180px) {
+  .workspace-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .workspace-form,
+  .workspace-grid { grid-template-columns: 1fr; }
+  .workspace-form > * { grid-column: 1; }
+}
